@@ -1,4 +1,4 @@
-# AURA
+# AURA - https://aurastorefs.netlify.app/
 
 Full-stack e-commerce web app built with React, Redux, Tailwind CSS, Node.js, Express, and MongoDB Atlas. Products are seeded into Atlas, prices are shown in INR, and Cart/Favorites persist in the database with toast notifications.
 

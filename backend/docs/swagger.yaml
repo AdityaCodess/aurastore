@@ -1,0 +1,167 @@
+openapi: 3.0.0
+info:
+  title: AURA E-Commerce API
+  version: 1.0.0
+  description: REST API for the AURA e-commerce store backed by MongoDB Atlas.
+servers:
+  - url: http://localhost:3000
+    description: Local server
+paths:
+  /products:
+    get:
+      summary: Get all products
+      tags: [Products]
+      responses:
+        '200':
+          description: Array of all products
+  /products/categories:
+    get:
+      summary: Get all product categories
+      tags: [Products]
+      responses:
+        '200':
+          description: Array of category names
+  /products/id/{id}:
+    get:
+      summary: Get single product by ID
+      tags: [Products]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Product object
+        '404':
+          description: Product not found
+  /products/{category}:
+    get:
+      summary: Get products by category
+      tags: [Products]
+      parameters:
+        - in: path
+          name: category
+          required: true
+          schema:
+            type: string
+          example: electronics
+      responses:
+        '200':
+          description: Array of products in that category
+  /cart:
+    get:
+      summary: Get all cart items
+      tags: [Cart]
+      responses:
+        '200':
+          description: Array of cart products
+  /api/cart:
+    post:
+      summary: Add product to cart
+      tags: [Cart]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, title, price, image]
+              properties:
+                productId:
+                  type: integer
+                title:
+                  type: string
+                price:
+                  type: number
+                image:
+                  type: string
+                category:
+                  type: string
+                qty:
+                  type: integer
+                  default: 1
+      responses:
+        '201':
+          description: Product added to cart
+  /api/cart/{productId}:
+    patch:
+      summary: Update cart item quantity
+      tags: [Cart]
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [qty]
+              properties:
+                qty:
+                  type: integer
+      responses:
+        '200':
+          description: Cart updated
+    delete:
+      summary: Remove item from cart
+      tags: [Cart]
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Item removed
+  /favorites:
+    get:
+      summary: Get all favorite items
+      tags: [Favorites]
+      responses:
+        '200':
+          description: Array of favorite products
+  /api/favorites:
+    post:
+      summary: Add product to favorites
+      tags: [Favorites]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, title, price, image]
+              properties:
+                productId:
+                  type: integer
+                title:
+                  type: string
+                price:
+                  type: number
+                image:
+                  type: string
+                category:
+                  type: string
+      responses:
+        '201':
+          description: Product added to favorites
+  /api/favorites/{productId}:
+    delete:
+      summary: Remove product from favorites
+      tags: [Favorites]
+      parameters:
+        - in: path
+          name: productId
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Item removed

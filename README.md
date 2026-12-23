@@ -1,57 +1,80 @@
 # AURA
 
-A clean, minimal e-commerce SPA built with React, Redux, and Tailwind CSS. Product data is pulled live from the Fake Store API, prices are converted to INR, and cart/wishlist state persists in `localStorage`.
+Full-stack e-commerce web app built with React, Redux, Tailwind CSS, Node.js, Express, and MongoDB Atlas. Products are seeded into Atlas, prices are shown in INR, and Cart/Favorites persist in the database with toast notifications.
 
 ## What's inside
 
-- **Catalog & Filtering:** Browse products by category or search directly from the header bar.
-- **Product Details:** Individual pages with ratings, descriptions, quantity picker, and delivery/payment info.
-- **Cart & Wishlist:** Add/remove items, update quantities, and automatic INR subtotal + shipping calculation. Saved locally so refreshing doesn't wipe it.
-- **Hero Carousel & FAQ Accordion:** Simple landing page layout with a policy/features strip and Privacy/T&C modals.
-- **Login Validation:** Basic email/password validation on the sign-in screen.
-- **Unit Tests:** Basic coverage for product cards and login validation using Vitest + React Testing Library.
+- **Catalog & Filtering:** Browse all products, filter by category, or search directly from the header.
+- **Product Details:** Dedicated page with ratings, descriptions, quantity picker, and delivery/payment info.
+- **Persistent Cart & Favorites:** Add/remove items and update quantities—everything saves to MongoDB Atlas and shows toast feedback.
+- **API Docs & Logging:** Interactive Swagger UI at `/api-docs` plus request/action logging middleware.
+- **Unit Tests:** Basic frontend coverage with Vitest + React Testing Library.
 
 ## Stack
 
-- React (Vite)
-- Redux + `redux-thunk`
-- React Router DOM
-- Tailwind CSS v3.4
-- `react-icons`
-- Vitest + React Testing Library
-- API: [Fake Store API](https://fakestoreapi.com/)
+- **Frontend:** React (Vite), Redux + `redux-thunk`, React Router DOM, Tailwind CSS v3.4, `react-icons` (deployed on Netlify)
+- **Backend:** Node.js, Express.js, Mongoose, MongoDB Atlas, Swagger/OpenAPI (`swagger-ui-express` + `yamljs`), `cors`, `dotenv` (deployed on Render)
 
 ## Folder structure
 
 ```text
-src/
-  components/
-    Header.jsx
-    Footer.jsx
-    Hero.jsx
-    Features.jsx
-    Faq.jsx
-    Modal.jsx
-    Filter.jsx
-    ProductCard.jsx
-  pages/
-    Home.jsx
-    Product.jsx
-    Cart.jsx
-    Wishlist.jsx
-    Login.jsx
-  redux/
-    store.js
-    products.js
-    cart.js
-    wishlist.js
-  utils/
-    api.js
-    price.js
-    storage.js
-  tests/
-    ProductCard.test.jsx
-    Login.test.jsx
-  App.jsx
-  index.css
-  main.jsx
+aura-store/
+  frontend/
+    src/
+      components/
+        Header.jsx
+        Footer.jsx
+        Hero.jsx
+        Features.jsx
+        Faq.jsx
+        Modal.jsx
+        Filter.jsx
+        ProductCard.jsx
+        Toast.jsx
+      pages/
+        Home.jsx
+        Product.jsx
+        Cart.jsx
+        Wishlist.jsx
+        Login.jsx
+      redux/
+        store.js
+        products.js
+        cart.js
+        wishlist.js
+        toast.js
+      utils/
+        api.js
+        price.js
+        storage.js
+      tests/
+        ProductCard.test.jsx
+        Login.test.jsx
+      App.jsx
+      index.css
+      main.jsx
+    package.json
+  backend/
+    models/
+      Product.js
+      Cart.js
+      Favorite.js
+    controllers/
+      products.js
+      cart.js
+      favorites.js
+    routes/
+      products.js
+      cart.js
+      favorites.js
+    middleware/
+      logger.js
+      error.js
+    utils/
+      seed.js
+    docs/
+      swagger.yaml
+    app.js
+    index.js
+    package.json
+  README.md

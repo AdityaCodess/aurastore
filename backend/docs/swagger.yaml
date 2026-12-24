@@ -4,6 +4,8 @@ info:
   version: 1.0.0
   description: REST API for the AURA e-commerce store backed by MongoDB Atlas.
 servers:
+  - url: https://aurastore-vwse.onrender.com
+    description: Production server (Render)
   - url: http://localhost:3000
     description: Local server
 paths:

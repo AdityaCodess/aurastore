@@ -1,4 +1,4 @@
 $kind: http-request
-url: ""
+url: http://localhost:3000/products/id/1
 method: GET
 order: 3385726368439015

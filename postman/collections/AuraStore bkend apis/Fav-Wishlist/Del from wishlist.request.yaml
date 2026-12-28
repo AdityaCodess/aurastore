@@ -1,4 +1,4 @@
 $kind: http-request
-url: ""
-method: GET
+url: http://localhost:3000/api/favorites/1
+method: DELETE
 order: 4173918692819873

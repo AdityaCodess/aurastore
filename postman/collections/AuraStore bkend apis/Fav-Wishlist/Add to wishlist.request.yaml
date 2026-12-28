@@ -1,4 +1,27 @@
 $kind: http-request
-url: ""
-method: GET
+url: http://localhost:3000/api/favorites
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"productId\": 1,\r
+
+    \  \"title\": \"Fjallraven - Foldsack No. 1 Backpack\",\r
+
+    \  \"price\": 109.95,\r
+
+    \  \"image\": \"https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_.jpg\",\r
+
+    \  \"category\": \"men's clothing\",\r
+
+    \  \"rating\": {\r
+
+    \    \"rate\": 3.9,\r
+
+    \    \"count\": 120\r
+
+    \  }\r
+
+    }"
 order: 3634234152315671

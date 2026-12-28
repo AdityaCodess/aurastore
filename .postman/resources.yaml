@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: c86ab47e-c6d8-4ac7-b451-adbafde08b30
+
+localResources:
+  specs:
+    - ../backend/docs/swagger.yaml
